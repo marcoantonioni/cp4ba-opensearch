@@ -242,6 +242,8 @@ createOpenSearchCluster() {
 
   log_info "Create OpenSearch cluster v.${_OS_VER}"
 
+  oc delete clusters.opensearch.cloudpackopen.ibm.com -n ${CP4BA_INST_NAMESPACE} ${CP4BA_INST_OPENSEARCH_CUSTOM_CLUSTER_NAME} 2>/dev/null 1>/dev/null 
+
 cat <<EOF | oc create -f - 2>/dev/null 1>/dev/null
 apiVersion: opensearch.cloudpackopen.ibm.com/v1
 kind: Cluster
@@ -661,8 +663,6 @@ openSearchDeleteClusterResources() {
     oc delete secret -n ${CP4BA_INST_NAMESPACE} ${CP4BA_INST_OPENSEARCH_CUSTOM_CLUSTER_NAME} 2>/dev/null 1>/dev/null
 
     oc delete job -n ${CP4BA_INST_NAMESPACE} ${CP4BA_INST_OPENSEARCH_CUSTOM_CLUSTER_NAME}-security-bootstrap 2>/dev/null 1>/dev/null
-
-    oc delete secret -n ${CP4BA_INST_NAMESPACE} "${CP4BA_INST_OPENSEARCH_CUSTOM_CLUSTER_NAME}-vector-db-creds" 2> /dev/null 1> /dev/null
 
   else
     if [[ "${_FORCE}" = "false" ]]; then
